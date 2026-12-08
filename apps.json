@@ -1,0 +1,14 @@
+[
+  {
+    "nome": "contadortokens",
+    "titulo": "Contador de Tokens",
+    "tipo": "arquivos",
+    "pasta": "../contador-tokens/dist"
+  },
+  {
+    "nome": "impostopago",
+    "titulo": "Imposto Pago",
+    "tipo": "proxy",
+    "porta": 8080
+  }
+]
