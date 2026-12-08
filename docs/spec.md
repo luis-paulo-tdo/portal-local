@@ -25,6 +25,9 @@ em qualquer aparelho da rede de casa, com um único programa que serve todos.
 ## Regras de negócio
 - **R1. Nomes:** cada app tem um nome em `apps.json` (minúsculas, números, hífen) e é anunciado na rede
   como `<nome>.local` por mDNS. Nomes iniciais: `contadortokens` e `impostopago`.
+  Perguntas "legadas" (porta de origem ≠ 5353, como as do Android) recebem resposta direta no formato de
+  DNS comum (RFC 6762 §6.7): mesmo id e pergunta, sem o bit cache-flush; pergunta AAAA recebe resposta
+  vazia, para o aparelho não esperar o tempo-limite.
 - **R2. Só na rede de casa:** mDNS só funciona na rede local; nenhuma porta aberta no roteador; regras de
   firewall só no perfil Privado (TCP 80 e UDP 5353).
 - **R3. Não é o DNS da casa:** o portal só responde pelos próprios nomes. Com o PC desligado, os apps ficam
@@ -100,3 +103,4 @@ PowerShell 5.1): `instalar.ps1`, `iniciar.ps1`, `desinstalar.ps1`.
 | 2026-12-08 | Criada a pedido do usuário (nomes `contadortokens` e `impostopago`); Status → Em implementação |
 | 2026-12-08 | Avaliação de riscos registrada (RS1–RS7); mitigações em aberto (Q1–Q3), nenhuma aplicada |
 | 2026-12-08 | R8: tarefa S4U sem janela (a janela escondida aparecia no Windows Terminal e, ao ser fechada, derrubava o portal); sobe também ao ligar o PC |
+| 2026-12-08 | R1: celulares Android não abriam os nomes (perguntavam repetidas vezes); resposta legada sem cache-flush e AAAA respondida vazia |
